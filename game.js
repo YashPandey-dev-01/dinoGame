@@ -13,36 +13,13 @@ const initializeGame = (screen) => {
   const batman = b.create(config.batman);
   const obstacles = [obs.create(config.obstacle)];
 
+  const gravity = config.gravity;
   const gameState = "running";
-  const gravity = { x: 0, y: 1500 };
 
-  const sounds = {
-    jump: r.LoadSound("assets/sounds/jump.wav"),
-    die: r.LoadSound("assets/sounds/die.wav")
-  };
+  const sounds = config.sounds
+  const textures = config.textures
 
-  const images = {
-    batman: {
-      frameTimer: 0,
-      frameDuration: 0.1,
-      currentImg: 0,
-      arr: [
-        r.LoadTexture("assets/images/batman/running/running1.png"),
-        r.LoadTexture("assets/images/batman/running/running2.png"),
-        r.LoadTexture("assets/images/batman/running/running3.png"),
-        r.LoadTexture("assets/images/batman/running/running4.png"),
-        r.LoadTexture("assets/images/batman/running/running5.png"),
-        r.LoadTexture("assets/images/batman/running/running6.png"),
-        r.LoadTexture("assets/images/batman/running/running7.png"),
-        r.LoadTexture("assets/images/batman/running/running8.png"),
-      ]
-    },
-    batmanJumping: r.LoadTexture("assets/images/batman/jumping/jumpingBatman.png"),
-    building: r.LoadTexture("assets/images/building.png"),
-    background: r.LoadTexture("assets/images/background.png")
-  }
-
-  return { screen, ground, batman, obstacles, config, gameState, gravity, gameState, sounds, images };
+  return { screen, ground, batman, obstacles, config, gameState, gravity, gameState, sounds, textures };
 }
 
 const setup = () => {
@@ -60,20 +37,10 @@ const setup = () => {
   return screen;
 }
 
-const updateTextures = (texture) => {
-  texture.batman.frameTimer += r.GetFrameTime();
-  if (texture.batman.frameTimer > texture.batman.frameDuration) {
-    texture.batman.currentImg = (texture.batman.currentImg + 1) % texture.batman.arr.length;
-    texture.batman.frameTimer = 0;
-  }
-
-  return texture;
-}
-
 const runningGame = (world) => {
   const { gravity, config, sounds } = world;
   const dt = r.GetFrameTime();
-  let { batman, obstacles } = world;
+  let { batman, obstacles, ground } = world;
 
   if (b.hasCollidedWithObstacle(batman, obstacles)) {
     r.PlaySound(sounds.die);
@@ -86,9 +53,9 @@ const runningGame = (world) => {
     return;
   }
 
-  world.images = updateTextures(world.images);
   batman = b.update(batman, gravity, dt, sounds);
   obstacles = obs.update(obstacles, config.obstacle, dt);
+  ground = g.update(ground);
 }
 
 const pausedGame = (world) => {
@@ -141,24 +108,24 @@ const drawGamePausedIfRequired = ({ screen, gameState, config: { screens } }) =>
   }
 }
 
-const drawBackground = (screen, image) => {
-  const src = { x: 0, y: 0, width: image.width, height: image.height };
+const drawBackground = (screen, texture) => {
+  const src = { x: 0, y: 0, width: texture.width, height: texture.height };
   const dest = { x: 0, y: 0, width: screen.width, height: screen.height };
   const origin = { x: 0, y: 0 };
 
-  r.DrawTexturePro(image, src, dest, origin, 0, r.WHITE);
+  r.DrawTexturePro(texture, src, dest, origin, 0, r.WHITE);
 }
 
 const draw = (world) => {
-  const { screen, ground, batman, obstacles, images } = world;
+  const { screen, ground, batman, obstacles, textures } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.RAYWHITE);
 
-  drawBackground(screen, images.background);
-  g.draw(ground, images.background);
-  obs.draw(obstacles, images.building);
-  b.draw(batman, images);
+  drawBackground(screen, textures.background);
+  g.draw(ground);
+  obs.draw(obstacles, textures.building);
+  b.draw(batman);
 
   drawGameOverIfRequired(world);
   drawGamePausedIfRequired(world);
@@ -166,14 +133,14 @@ const draw = (world) => {
   r.EndDrawing();
 }
 
-const teardown = ({ sounds, images }) => {
-  r.UnloadSound(sounds.die);
-  r.UnloadSound(sounds.jump);
+const teardown = ({ sounds, textures }) => {
+  // r.UnloadSound(sounds.die);
+  // r.UnloadSound(sounds.jump);
 
-  // r.UnloadTexture(images.batman); unload the whole array
-  r.UnloadTexture(images.background);
-  r.UnloadTexture(images.building);
-  r.UnloadTexture(images.batmanJumping);
+  // // r.UnloadTexture(textures.batman); unload the whole array
+  // r.UnloadTexture(textures.background);
+  // r.UnloadTexture(textures.building);
+  // r.UnloadTexture(textures.batmanJumping);
 
   r.CloseWindow();
   r.CloseAudioDevice();

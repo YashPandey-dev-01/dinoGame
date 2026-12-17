@@ -1,23 +1,29 @@
 const r = require("raylib");
 
 const create = (config) => {
-  return {
-    x: config.x,
-    y: config.y,
-    width: config.width,
-    height: config.height
-  }
+  return { ...config }
 }
 
-const draw = (ground, image) => {
-  const src = { x: 0, y: 1010, width: image.width, height: 100 };
-  const dest = ground;
+const update = (ground) => {
+  const { velocity, texture } = ground;
+  const xOffset = texture.img.width - texture.width;
+
+  texture.startX = (texture.startX + velocity.x) % xOffset;
+
+  return ground;
+}
+
+const draw = (ground) => {
+  const { texture } = ground;
+  const src = { x: texture.startX, y: 1010, width: texture.width, height: 100 };
+  const dest = ground.shape;
   const origin = { x: 0, y: 0 };
 
-  r.DrawTexturePro(image, src, dest, origin, 0, r.WHITE);
+  r.DrawTexturePro(texture.img, src, dest, origin, 0, r.WHITE);
 }
 
 module.exports = {
   draw,
-  create
+  create,
+  update
 };

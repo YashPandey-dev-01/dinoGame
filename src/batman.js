@@ -4,7 +4,7 @@ const create = (config) => {
   return { ...config };
 }
 
-const draw = ({ jump, shape }, textures) => {
+const draw = ({ jump, shape, textures }) => {
   const texture = jump.isJumping ? textures.batmanJumping : textures.batman.arr[textures.batman.currentImg];
   const src = { x: 0, y: 0, width: texture.width, height: texture.height };
   const origin = { x: 0, y: 0 };
@@ -50,9 +50,19 @@ const updateBatmanPosition = (batman, gravity, dt) => {
   }
 }
 
+const updateTextures = (textures) => {
+  textures.batman.frameTimer += r.GetFrameTime();
+
+  if (textures.batman.frameTimer > textures.batman.frameDuration) {
+    textures.batman.currentImg = (textures.batman.currentImg + 1) % textures.batman.arr.length;
+    textures.batman.frameTimer = 0;
+  }
+}
+
 const update = (batman, gravity, dt, sounds) => {
   handleJumpRequest(batman, sounds);
   updateBatmanPosition(batman, gravity, dt);
+  updateTextures(batman.textures);
   return batman;
 }
 

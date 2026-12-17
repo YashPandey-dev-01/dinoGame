@@ -54,12 +54,12 @@ const update = (obstacles, config, dt) => {
   return obstacles;
 }
 
-const draw = (obstacles, image) => {
-  const src = { x: 0, y: 0, width: image.width, height: image.height };
+const draw = (obstacles, texture) => {
+  const src = { x: 0, y: 0, width: texture.width, height: texture.height };
   const origin = { x: 0, y: 0 };
 
   for (const obstacle of obstacles) {
-    r.DrawTexturePro(image, src, obstacle.shape, origin, 0, r.WHITE);
+    r.DrawTexturePro(texture, src, obstacle.shape, origin, 0, r.WHITE);
   }
 }
 
