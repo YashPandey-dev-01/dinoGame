@@ -14,7 +14,8 @@ const createShape = (config) => {
 const create = (config) => {
   return {
     shape: createShape(config),
-    velocity: config.velocity
+    velocity: config.velocity,
+    texture: config.texture
   };
 }
 
@@ -54,11 +55,13 @@ const update = (obstacles, config, dt) => {
   return obstacles;
 }
 
-const draw = (obstacles, texture) => {
-  const src = { x: 0, y: 0, width: texture.width, height: texture.height };
+const draw = (obstacles) => {
   const origin = { x: 0, y: 0 };
 
   for (const obstacle of obstacles) {
+    const texture = obstacle.texture;
+    const src = { x: 0, y: 0, width: texture.width, height: texture.height };
+
     r.DrawTexturePro(texture, src, obstacle.shape, origin, 0, r.WHITE);
   }
 }

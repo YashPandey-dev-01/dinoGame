@@ -15,9 +15,9 @@ const getGameConfig = (screen) => {
     texture: {
       img: r.LoadTexture("assets/images/background.png"),
       startX: 0,
-      width: 1000
+      width: 500
     },
-    velocity: { x: 5, y: 0 }
+    velocity: { x: 2, y: 0 }
   };
 
   const batman = {
@@ -54,6 +54,8 @@ const getGameConfig = (screen) => {
   };
 
   const obstacle = {
+    lowerBound: ground.shape.y,
+    velocity: { x: -400, y: 0 },
     gap: {
       min: screen.width * 0.2,
       max: screen.width * 0.35
@@ -66,8 +68,7 @@ const getGameConfig = (screen) => {
       min: screen.width * 0.02,
       max: screen.width * 0.04
     },
-    lowerBound: ground.shape.y,
-    velocity: { x: -350, y: 0 }
+    texture: r.LoadTexture("assets/images/building.png"),
   };
 
   const screens = {
@@ -98,9 +99,8 @@ const getGameConfig = (screen) => {
     },
   }
 
-  const textures = {
-    building: r.LoadTexture("assets/images/building.png"),
-    background: r.LoadTexture("assets/images/background.png"),
+  const background = {
+    texture: r.LoadTexture("assets/images/background.png"),
   }
 
   const sounds = {
@@ -108,7 +108,7 @@ const getGameConfig = (screen) => {
     die: r.LoadSound("assets/sounds/die.wav")
   };
 
-  return { batman, ground, obstacle, screens, textures, sounds, gravity };
+  return { batman, ground, obstacle, screens, background, sounds, gravity };
 };
 
 module.exports = {

@@ -17,9 +17,9 @@ const initializeGame = (screen) => {
   const gameState = "running";
 
   const sounds = config.sounds
-  const textures = config.textures
+  const background = config.background;
 
-  return { screen, ground, batman, obstacles, config, gameState, gravity, gameState, sounds, textures };
+  return { screen, ground, batman, obstacles, config, gameState, gravity, gameState, sounds, background };
 }
 
 const setup = () => {
@@ -117,14 +117,14 @@ const drawBackground = (screen, texture) => {
 }
 
 const draw = (world) => {
-  const { screen, ground, batman, obstacles, textures } = world;
+  const { screen, ground, batman, obstacles, background } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.RAYWHITE);
 
-  drawBackground(screen, textures.background);
+  drawBackground(screen, background.texture);
   g.draw(ground);
-  obs.draw(obstacles, textures.building);
+  obs.draw(obstacles);
   b.draw(batman);
 
   drawGameOverIfRequired(world);
